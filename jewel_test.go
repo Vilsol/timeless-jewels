@@ -152,8 +152,8 @@ func TestLethalPride(t *testing.T) {
 			result: data.AlternatePassiveSkillInformation{
 				AlternatePassiveAdditionInformations: []data.AlternatePassiveAdditionInformation{
 					{
-						AlternatePassiveAddition: alternatePassiveAddition(t, "karui_small_strength"),
-						StatRolls:                data.StatRolls{4},
+						AlternatePassiveAddition: alternatePassiveAddition(t, "karui_attribute_strength"),
+						StatRolls:                data.StatRolls{2},
 					},
 				},
 			},
@@ -260,8 +260,8 @@ func TestBrutalRestraint(t *testing.T) {
 			result: data.AlternatePassiveSkillInformation{
 				AlternatePassiveAdditionInformations: []data.AlternatePassiveAdditionInformation{
 					{
-						AlternatePassiveAddition: alternatePassiveAddition(t, "maraketh_small_dex"),
-						StatRolls:                data.StatRolls{4},
+						AlternatePassiveAddition: alternatePassiveAddition(t, "maraketh_attribute_dex"),
+						StatRolls:                data.StatRolls{2},
 					},
 				},
 			},
@@ -366,12 +366,8 @@ func TestMilitantFaith(t *testing.T) {
 			conqueror: data.Venarius,
 			passive:   "intelligence879", // Intelligence
 			result: data.AlternatePassiveSkillInformation{
-				AlternatePassiveAdditionInformations: []data.AlternatePassiveAdditionInformation{
-					{
-						AlternatePassiveAddition: alternatePassiveAddition(t, "templar_small_devotion"),
-						StatRolls:                data.StatRolls{5},
-					},
-				},
+				AlternatePassiveSkill: alternatePassiveSkill(t, "templar_devotion_node"),
+				StatRolls:             data.StatRolls{10},
 			},
 		},
 		{
@@ -564,8 +560,8 @@ func TestHeroicTragedy(t *testing.T) {
 			result: data.AlternatePassiveSkillInformation{
 				AlternatePassiveAdditionInformations: []data.AlternatePassiveAdditionInformation{
 					{
-						AlternatePassiveAddition: alternatePassiveAddition(t, "kalguuran_small_ward"),
-						StatRolls:                data.StatRolls{2},
+						AlternatePassiveAddition: alternatePassiveAddition(t, "kalguuran_attribute_ward"),
+						StatRolls:                data.StatRolls{1},
 					},
 				},
 			},
