@@ -67,12 +67,10 @@ func GetAlternatePassiveSkillsOfType(passiveSkillType PassiveSkillType, timeless
 	return reverseAlternatePassiveSkills[passiveSkillType][timelessJewel.AlternateTreeVersion.Index]
 }
 
+// IsSmallAttribute reports whether stat is the stat of a small attribute passive. The set is
+// built in Initialize, so it follows the Stats table when GGG inserts rows into it.
 func IsSmallAttribute(stat uint32) bool {
-	bitPosition := (stat + 1) - 574
-	if bitPosition <= 6 && (0x49&(1<<bitPosition)) != 0 {
-		return true
-	}
-	return false
+	return smallAttributeStats[stat]
 }
 
 func IsPassiveSkillValidForAlteration(passiveSkill *PassiveSkill) bool {

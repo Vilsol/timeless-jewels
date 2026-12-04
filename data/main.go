@@ -46,6 +46,10 @@ var PassiveSkills []*PassiveSkill
 
 var idToPassiveSkill = make(map[uint32]*PassiveSkill)
 
+// smallAttributeStats holds the stat indices of the small attribute passives, derived from
+// passive names in Initialize. See IsSmallAttribute.
+var smallAttributeStats = make(map[uint32]bool)
+
 var Stats []*Stat
 
 var idToStat = make(map[uint32]*Stat)
@@ -149,8 +153,18 @@ func Initialize(
 	}
 
 	newIDToPassive := make(map[uint32]*PassiveSkill, len(passives))
+	newSmallAttributeStats := make(map[uint32]bool, 3)
 	for _, skill := range passives {
 		newIDToPassive[skill.Index] = skill
+
+		// Path of Building's rule (src/Classes/PassiveSpec.lua): a passive named Strength,
+		// Dexterity or Intelligence is a small attribute passive.
+		switch skill.Name {
+		case "Strength", "Dexterity", "Intelligence":
+			if len(skill.StatIndices) == 1 {
+				newSmallAttributeStats[skill.StatIndices[0]] = true
+			}
+		}
 	}
 
 	AlternatePassiveAdditions = altAdditions
@@ -166,6 +180,7 @@ func Initialize(
 
 	PassiveSkills = passives
 	idToPassiveSkill = newIDToPassive
+	smallAttributeStats = newSmallAttributeStats
 
 	initialized = true
 
